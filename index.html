@@ -693,49 +693,7 @@
     </div>
   </div>
 
-  <!-- Risks -->
-  <div class="card">
-    <div class="card-body">
-      <h2>Riscos e Mitiga&ccedil;&otilde;es</h2>
-      <table>
-        <tr><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Mitiga&ccedil;&atilde;o</th></tr>
-        <tr><td>Depend&ecirc;ncia dev WordPress</td><td>Alta</td><td>Alto</td><td>Briefings claros. Janela de 1 semana. Validar staging.</td></tr>
-        <tr><td>M&ecirc;s 3 depende de conte&uacute;do</td><td>M&eacute;dia</td><td>Alto</td><td>Recrutar copywriter no M&ecirc;s 1. Briefings prontos.</td></tr>
-        <tr><td>Google n&atilde;o revisitar</td><td>M&eacute;dia</td><td>M&eacute;dio</td><td>Sitemap. Solicitar indexa&ccedil;&atilde;o. Novo conte&uacute;do.</td></tr>
-        <tr><td>Elementor limitar schemas</td><td>Baixa</td><td>M&eacute;dio</td><td>Verificar compatibilidade. Plugin adicional.</td></tr>
-        <tr><td>Sem Search Console</td><td>Alta</td><td>Alto</td><td>Solicitar acesso imediatamente.</td></tr>
-      </table>
-    </div>
-  </div>
 
-  <!-- Next Steps -->
-  <div class="card">
-    <div class="card-body">
-      <h2>Pr&oacute;ximos Passos Imediatos (48h)</h2>
-      <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
-        <div class="kpi-card" style="text-align:left; padding:16px;">
-          <div class="label" style="text-align:left; margin-bottom:4px;">1. Search Console</div>
-          <p style="font-size:14px; margin:0; color:var(--gray-600);">Validar acesso &eacute; essencial. Sem ele, opera&ccedil;&atilde;o cega.</p>
-        </div>
-        <div class="kpi-card" style="text-align:left; padding:16px;">
-          <div class="label" style="text-align:left; margin-bottom:4px;">2. Janela t&eacute;cnica</div>
-          <p style="font-size:14px; margin:0; color:var(--gray-600);">23 h no M&ecirc;s 1. Alinhar agenda com dev WordPress.</p>
-        </div>
-        <div class="kpi-card" style="text-align:left; padding:16px;">
-          <div class="label" style="text-align:left; margin-bottom:4px;">3. Corrigir can&ocirc;nico</div>
-          <p style="font-size:14px; margin:0; color:var(--gray-600);">2 h. Maior impacto de toda a auditoria.</p>
-        </div>
-        <div class="kpi-card" style="text-align:left; padding:16px;">
-          <div class="label" style="text-align:left; margin-bottom:4px;">4. Mapear 404s</div>
-          <p style="font-size:14px; margin:0; color:var(--gray-600);">Definir destinos dos 4 broken links.</p>
-        </div>
-        <div class="kpi-card" style="text-align:left; padding:16px;">
-          <div class="label" style="text-align:left; margin-bottom:4px;">5. Compartilhar</div>
-          <p style="font-size:14px; margin:0; color:var(--gray-600);">185,5 h no trimestre. Alinhar time.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Glossary -->
   <div class="card">
@@ -749,15 +707,11 @@
     </div>
   </div>
 
-  <!-- About -->
+  <!-- Technical Explanation -->
   <div class="card">
     <div class="card-body">
-      <h2>Sobre Esta Auditoria</h2>
-      <table>
-        <tr><td><strong>Ferramenta</strong></td><td>Screaming Frog SEO Spider v20.x</td></tr>
-        <tr><td><strong>Data do crawl</strong></td><td>34 CSVs em bases/projetos-de-seo/dados/</td></tr>
-        <tr><td><strong>Limita&ccedil;&otilde;es</strong></td><td>Sem acesso a Search Console, Analytics, PageSpeed Insights ou backlinks.</td></tr>
-      </table>
+      <h2>Como os mecanismos de busca leem e indexam o site</h2>
+      <p>Os crawlers iniciam a partir das URLs listadas no <em>sitemap</em> ou das ligações internas, solicitam o HTML, seguem os links <code>&lt;a href=&gt;</code> e obedecem ao <code>robots.txt</code>. O conteúdo retornado (código 200) é analisado para extrair títulos, meta‑descriptions, cabeçalhos e dados estruturados (<code>JSON‑LD</code>, <code>schema.org</code>). Quando a página não contém instruções <code>noindex</code>, o índice é atualizado; alterações críticas – como <code>canonical</code>, redirecionamentos ou conteúdo duplicado – são reavaliadas nas visitas subsequentes do crawler. Utilizamos apenas dados do crawl (Screaming Frog) para garantir que todas as URLs acessíveis estejam corretamente indexáveis e seguras.</p>
     </div>
   </div>
 
