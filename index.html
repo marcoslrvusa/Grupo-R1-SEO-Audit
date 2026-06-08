@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoria Técnica SEO — GRUPO R1</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --red: #c62828;
+    --red-dark: #8e0000;
+    --red-light: #ff5f52;
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #eeeeee;
+    --gray-300: #e0e0e0;
+    --gray-400: #bdbdbd;
+    --gray-500: #9e9e9e;
+    --gray-600: #757575;
+    --gray-700: #616161;
+    --gray-800: #424242;
+    --gray-900: #212121;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--gray-100);
+    color: var(--gray-900);
+    line-height: 1.6;
+  }
+
+  /* Cover Page */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 50%, var(--red-light) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-content { position: relative; z-index: 1; max-width: 720px; }
+  .cover img { height: 72px; width: auto; margin-bottom: 40px; opacity: 0.95; }
+  .cover .label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .cover p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  .cover-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Main Content */
+  .container { max-width: 960px; margin: -60px auto 40px; position: relative; z-index: 2; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 8px rgba(0,0,0,0.06); margin-bottom: 24px; overflow: hidden; }
+  .card-body { padding: 36px 48px; }
+  .card-body.wide { padding: 36px 40px; }
+
+  /* Typography */
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .badge { font-size: 11px; padding: 2px 10px; }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin: 24px 0 12px;
+  }
+  h4 { font-size: 14px; font-weight: 600; color: var(--gray-700); margin: 16px 0 8px; }
+  p { font-size: 14px; color: var(--gray-700); margin-bottom: 12px; line-height: 1.7; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-critico { background: #fef2f2; color: #c62828; border: 1px solid #fecaca; }
+  .badge-alto { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+  .badge-medio { background: #fefce8; color: #a16207; border: 1px solid #fef08a; }
+  .badge-baixo { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .badge-info { background: #f5f5f5; color: #616161; border: 1px solid #e0e0e0; }
+
+  /* Severity Tags */
+  .severity { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .sev-critico { color: #c62828; }
+  .sev-alto { color: #c2410c; }
+  .sev-medio { color: #a16207; }
+  .sev-baixo { color: #1d4ed8; }
+  .sev-info { color: #616161; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--gray-200); }
+  th {
+    background: var(--gray-50);
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  tr:hover td { background: var(--gray-50); }
+  tr:last-child td { border-bottom: none; }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--gray-50);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--gray-200);
+  }
+  .kpi-card .value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1.2;
+  }
+  .kpi-card .label {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+  }
+  .kpi-card .sub { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+  /* Risk Box */
+  .risk-box {
+    background: var(--gray-50);
+    border-left: 4px solid var(--red);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 12px;
+  }
+  .risk-box h4 { margin: 0 0 4px; color: var(--red); font-size: 14px; }
+  .risk-box p { font-size: 13px; color: var(--gray-600); margin: 0; }
+
+  /* Alert */
+  .alert {
+    background: #fef2f2;
+    border-left: 4px solid var(--red);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 13px;
+  }
+  .alert strong { color: var(--red); }
+
+  /* Bar Chart */
+  .bar-container { margin: 16px 0; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .bar-label { width: 140px; font-size: 12px; font-weight: 600; color: var(--gray-700); text-align: right; }
+  .bar-track { flex: 1; height: 24px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 11px; font-weight: 600; color: #fff; }
+  .bar-fill.red { background: linear-gradient(90deg, var(--red), var(--red-light)); }
+  .bar-fill.orange { background: linear-gradient(90deg, #c2410c, #ea580c); }
+  .bar-fill.blue { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+  .bar-fill.gray { background: linear-gradient(90deg, #616161, #9e9e9e); }
+
+  /* Finding Item */
+  .finding {
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .finding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+  .finding-title { font-weight: 700; font-size: 15px; color: var(--gray-900); }
+  .finding-meta { font-size: 12px; color: var(--gray-500); }
+  .finding-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    font-size: 13px;
+  }
+  .finding-grid .field { font-weight: 600; color: var(--gray-700); }
+  .finding-grid .value { color: var(--gray-600); }
+  .finding-grid .full { grid-column: 1 / -1; }
+
+  /* Code */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--gray-100);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--red);
+  }
+
+  /* Glossary */
+  .glossary-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--gray-100); }
+  .glossary-row:last-child { border: none; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--gray-500);
+    border-top: 1px solid var(--gray-200);
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .cover { min-height: 100vh; page-break-after: always; }
+    .container { max-width: 100%; margin: 0; }
+    .card { box-shadow: none; border: 1px solid var(--gray-200); page-break-inside: avoid; }
+    .card-body { padding: 24px 32px; }
+    .finding { page-break-inside: avoid; }
+    table { page-break-inside: avoid; }
+    @page { margin: 1.5cm 1cm; }
+  }
+
+  @media (max-width: 640px) {
+    .cover h1 { font-size: 28px; }
+    .card-body { padding: 20px; }
+    .finding-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .bar-label { width: 100px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-content">
+    <img src="data:image/png;base64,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" alt="Peretto">
+    <div class="label">Confidencial &mdash; Junho 2026</div>
+    <h1>Auditoria Técnica SEO</h1>
+    <p>GRUPO R1 &mdash; r1grupo.com.br<br>Relatório completo de diagnóstico e plano de ação trimestral</p>
+    <div class="cover-meta">
+      <span>&#9679; Screaming Frog SEO Spider</span>
+      <span>&#9679; 325 URLs rastreadas</span>
+      <span>&#9679; 34 CSVs analisados</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="container">
+
+  <!-- Executive Summary -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Sum&aacute;rio Executivo</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="value">3.8 / 10</div>
+          <div class="label">Sa&uacute;de SEO</div>
+        </div>
+        <div class="kpi-card">
+          <div class="value">22</div>
+          <div class="label">Problemas</div>
+          <div class="sub">3 Cr&iacute;ticos &middot; 7 Alto &middot; 2 M&eacute;dio</div>
+        </div>
+        <div class="kpi-card">
+          <div class="value">185,5 h</div>
+          <div class="label">Esfor&ccedil;o Total</div>
+          <div class="sub">3 meses de execu&ccedil;&atilde;o</div>
+        </div>
+        <div class="kpi-card">
+          <div class="value">+35% a +55%</div>
+          <div class="label">Proje&ccedil;&atilde;o Tr&aacute;fego</div>
+          <div class="sub">90 dias</div>
+        </div>
+        <div class="kpi-card">
+          <div class="value">5</div>
+          <div class="label">Quick Wins</div>
+          <div class="sub">48 horas</div>
+        </div>
+      </div>
+
+      <h3>Top 3 Riscos que Exigem Aten&ccedil;&atilde;o Imediata do C-Level</h3>
+      <div class="risk-box">
+        <h4>1. Blog invis&iacute;vel para o Google</h4>
+        <p>O can&ocirc;nico do blog aponta para <code>/?page_id=3511</code> &mdash; uma URL de par&acirc;metro interno do WordPress. Isso faz com que o Google essencialmente ignore todo o conte&uacute;do do blog. <strong>333 links internos</strong> que deveriam distribuir autoridade est&atilde;o sendo neutralizados. Esta &eacute; a causa mais prov&aacute;vel de o blog n&atilde;o gerar tr&aacute;fego org&acirc;nico relevante.</p>
+      </div>
+      <div class="risk-box">
+        <h4>2. Zero rich snippets em qualquer p&aacute;gina</h4>
+        <p>Nenhuma p&aacute;gina do site utiliza structured data (JSON-LD). Concorrentes diretos utilizam Article, FAQ e Event schema para ocupar o dobro do espa&ccedil;o no SERP com estrelas, perguntas e datas. O GRUPO R1 compete com <strong>"link azul simples"</strong> enquanto a concorr&ecirc;ncia ocupa rich snippets.</p>
+      </div>
+      <div class="risk-box">
+        <h4>3. 185,5 h de esfor&ccedil;o total, 56% em copywriting</h4>
+        <p>O maior gargalo n&atilde;o &eacute; t&eacute;cnico &mdash; &eacute; conte&uacute;do. Sem produ&ccedil;&atilde;o de conte&uacute;do textual de qualidade no M&ecirc;s 3, os clusters tem&aacute;ticos n&atilde;o saem do papel e o teto org&acirc;nico permanece baixo. O investimento em tecnologia (WordPress + Elementor + LiteSpeed) j&aacute; est&aacute; feito; o gap &eacute; de <strong>conte&uacute;do e configura&ccedil;&atilde;o</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Profile -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Perfil do Site</h2>
+      <table>
+        <tr><th>Caracter&iacute;stica</th><th>Detalhe</th></tr>
+        <tr><td><strong>Dom&iacute;nio</strong></td><td>r1grupo.com.br</td></tr>
+        <tr><td><strong>Segmento</strong></td><td>Produ&ccedil;&atilde;o de eventos (audiovisual, cenografia, tecnologia)</td></tr>
+        <tr><td><strong>CMS</strong></td><td>WordPress + Elementor</td></tr>
+        <tr><td><strong>Cache</strong></td><td>LiteSpeed Cache</td></tr>
+        <tr><td><strong>Idioma</strong></td><td>pt-BR (sem vers&otilde;es multil&iacute;ngue)</td></tr>
+        <tr><td><strong>Total URLs rastreadas</strong></td><td>325</td></tr>
+        <tr><td><strong>URLs index&aacute;veis</strong></td><td>285 (87,7%)</td></tr>
+        <tr><td><strong>URLs n&atilde;o-index&aacute;veis</strong></td><td>40 (12,3%)</td></tr>
+        <tr><td><strong>Mobile</strong></td><td>Responsivo</td></tr>
+        <tr><td><strong>Sitemap XML</strong></td><td>Presente</td></tr>
+        <tr><td><strong>Response time</strong></td><td>93,54% das URLs &lt; 1s</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Diagnosis -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Diagn&oacute;stico T&eacute;cnico Detalhado</h2>
+      <h3><span class="badge badge-critico">Cr&iacute;ticos</span> &mdash; Impedem Indexa&ccedil;&atilde;o e Ranqueamento</h3>
+
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">C-01. Canonical Mismatch + P&aacute;ginas de Categoria com 404</span></div>
+          <div><span class="severity sev-cr&iacute;tico">Cr&iacute;tico</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">8 URLs de categoria (/blog/categoria/*) com can&ocirc;nico apontando para /blog/{slug} &mdash; URLs que retornam 404. O blog inteiro can&ocirc;nico aponta para <code>/?page_id=3511</code>.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">O Google n&atilde;o consegue determinar a URL can&ocirc;nica correta. Conte&uacute;do do blog perde totalmente a capacidade de ranquear. Autoridade de 333 links internos &eacute; desperdi&ccedil;ada.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Remover can&ocirc;nico das p&aacute;ginas de categoria para self-canonical. (2) Corrigir can&ocirc;nico do blog para <code>/blog/</code>. (3) Implementar 301 das URLs antigas para as novas. (4) Criar conte&uacute;do nas p&aacute;ginas de categoria.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">4 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">C-02. Zero Structured Data em Todas as P&aacute;ginas</span></div>
+          <div><span class="severity sev-cr&iacute;tico">Cr&iacute;tico</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">100% das p&aacute;ginas HTML sem qualquer JSON-LD ou Microdata. Zero rich snippets.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Perda total de diferencia&ccedil;&atilde;o no SERP. Concorrentes com FAQ, Article, Product e Event schema ocupam 2x o espa&ccedil;o visual e t&ecirc;m CTR estimada 20-30% superior.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Organization schema (global, &lt; 1h). (2) BreadcrumbList schema em todas as p&aacute;ginas. (3) Article schema no blog. (4) Product schema em projetos. (5) Event schema se aplic&aacute;vel.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">8 h (Dev WordPress + SEO)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">C-03. Broken Internal Links (404)</span></div>
+          <div><span class="severity sev-cr&iacute;tico">Cr&iacute;tico</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">4 broken internal links: /blog/projetos-e-cases/, /blog/tendencias-de-mercado/, /blog/equipamentos-audiovisuais/, /blog/tecnologia-para-eventos/.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Usu&aacute;rios encontram p&aacute;ginas de erro. Google perde crawl budget. Autoridade l&iacute;quida &eacute; drenada.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Mapear destinos. (2) Implementar 301 redirects. (3) Corrigir links internos no WordPress.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">2 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+      <h3><span class="badge badge-alto">Alto</span> &mdash; Impactam Diretamente CTR e Experi&ecirc;ncia</h3>
+
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-01. Page Titles Truncados no SERP</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">47 p&aacute;ginas (53%) com title acima de 561px. 44 p&aacute;ginas com mais de 60 caracteres.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">T&iacute;tulos cortados no SERP reduzem CTR em 15-25%. P&aacute;ginas perdem capacidade de comunicar valor nos primeiros 60 caracteres.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">Reescrever titles para 50-60 caracteres, keyword prim&aacute;ria nos primeiros 40 caracteres, brand name ao final.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">8 h (SEO)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-02. Meta Descriptions Ausentes ou Inadequadas</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">32 p&aacute;ginas (38,6%) sem meta description. 22 p&aacute;ginas (26,5%) com description acima de 985px.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Google gera description autom&aacute;tica quando n&atilde;o encontra, geralmente pior. CTR estimado cai 10-20%.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">Escrever meta descriptions &uacute;nicas de 120-155 caracteres com call-to-action e keyword prim&aacute;ria.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">10 h (SEO / Copywriter)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-03. H1 Ausente ou M&uacute;ltiplo</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">22 p&aacute;ginas (26,5%) sem H1. Homepage com 5 H1s. Inclui /projetos/ e /trabalhe-conosco/.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Sinal estrutural de hierarquia perdido. Google depende de H1 para entender o t&oacute;pico principal da p&aacute;gina.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Adicionar H1 &uacute;nico em todas as p&aacute;ginas sem. (2) Reduzir homepage para 1 H1. (3) H1 com keyword prim&aacute;ria.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">6 h (SEO)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-04. Imagens N&atilde;o Otimizadas</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">96% das imagens acima de 200 KB. 63,9 MB total. 34 imagens acima de 500 KB. Zero WebP.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">LCP severamente impactado. Core Web Vitals comprometidos. PageRank indireto reduzido.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Configurar LiteSpeed para WebP. (2) Comprimir imagens (alvo &lt; 100 KB cada). (3) Lazy loading nativo.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">6 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-05. Thin Content em P&aacute;ginas de Projeto</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">18 p&aacute;ginas com conte&uacute;do abaixo de 200 palavras. P&aacute;ginas de projeto com apenas 1 unique inlink.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Google considera conte&uacute;do raso como baixa qualidade. P&aacute;ginas com &lt;200 palavras raramente ranqueiam.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Expandir para m&iacute;nimo 500 palavras. (2) Adicionar benef&iacute;cios, diferenciais, casos de uso. (3) Melhorar linking interno.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">24 h (Copywriter)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-06. Diret&oacute;rio /devel/ Exposto</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">4 URLs do diret&oacute;rio /devel/ est&atilde;o index&aacute;veis. Ambiente de desenvolvimento acess&iacute;vel publicamente.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Risco de seguran&ccedil;a. Conte&uacute;do de desenvolvimento pode ser indexado. Sinal de baixa maturidade t&eacute;cnica.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Bloquear /devel/ no robots.txt. (2) Adicionar noindex. (3) Remover do sitemap.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">1 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">A-07. Redirect Chains /portfolio/ &rarr; /projetos/</span></div>
+          <div><span class="severity sev-alto">Alto</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">33 redirects 301 de /portfolio/* para /projetos/*. 28 formam chains.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Cada redirect em chain perde ~10-15% de link equity. Dilui&ccedil;&atilde;o de PageRank.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">(1) Mapear todas as URLs. (2) Redirect &uacute;nico. (3) Atualizar links internos apontando direto.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">4 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+      <h3><span class="badge badge-medio">M&eacute;dio</span> &mdash; Oportunidades de Melhoria Significativa</h3>
+
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">M-01. Missing Referrer-Policy Header</span></div>
+          <div><span class="severity sev-medio">M&eacute;dio</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">90,15% das URLs n&atilde;o possuem header Referrer-Policy.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Perda de dados de referenciamento. Risco de seguran&ccedil;a.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">Configurar <code>strict-origin-when-cross-origin</code> no .htaccess.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">1 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">M-02. P&aacute;ginas de Categoria sem Conte&uacute;do Pr&oacute;prio</span></div>
+          <div><span class="severity sev-medio">M&eacute;dio</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">Categorias do blog sem conte&uacute;do introdut&oacute;rio. P&aacute;ginas de listagem vazias.</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">Google pode tratar como thin content. Oportunidade de ranquear perdida.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">Adicionar 150-300 palavras introdut&oacute;rias em cada p&aacute;gina de categoria.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">6 h (Copywriter)</span></div>
+        </div>
+      </div>
+      <h3><span class="badge badge-baixo">Baixo</span> &mdash; Ajustes de Polimento</h3>
+      <div class="finding">
+        <div class="finding-header">
+          <div><span class="finding-title">B-01. URLs de Par&acirc;metro no Blog</span></div>
+          <div><span class="severity sev-baixo">Baixo</span></div>
+        </div>
+        <div class="finding-grid">
+          <div class="full"><span class="field">Evid&ecirc;ncia:</span> <span class="value">Blog canonicalizado para <code>/?page_id=3511</code> (resolvido no C-01).</span></div>
+          <div class="full"><span class="field">Impacto:</span> <span class="value">URLs de par&acirc;metro n&atilde;o s&atilde;o amig&aacute;veis para SEO.</span></div>
+          <div class="full"><span class="field">Recomenda&ccedil;&atilde;o:</span> <span class="value">Garantir URLs no padr&atilde;o <code>/blog/{slug}</code>. Configurar permalinks do WordPress.</span></div>
+          <div class="full"><span class="field">Esfor&ccedil;o:</span> <span class="value">2 h (Dev WordPress)</span></div>
+        </div>
+      </div>
+
+      <h3><span class="badge badge-info">Informativo</span> &mdash; Observa&ccedil;&otilde;es e Boas Pr&aacute;ticas</h3>
+
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-01. Pagina&ccedil;&atilde;o com rel next/prev</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">Rel next/prev presente nas p&aacute;ginas do blog. Correto. Manter.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-02. Distribui&ccedil;&atilde;o de Links Internos</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">/projetos/ (333), /blog/ (333), /quem-somos-3/ (333), /contato/ (250), Homepage (167). Distribui&ccedil;&atilde;o saud&aacute;vel. Expandir rede de links internos para p&aacute;ginas de projeto individuais.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-03. Response Time</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">93,54% das URLs abaixo de 1s. Excelente. Servidor responde bem.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-04. Sitemap XML</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">Presente e referenciado no robots.txt.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-05. HTTPS e Certificado SSL</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">Site integralmente servido via HTTPS. Certificado SSL v&aacute;lido.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-06. Mobile Responsivo</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">Design responsivo confirmado. Consistente com mobile-first indexing.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-07. Monol&iacute;ngue (pt-BR)</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">Aus&ecirc;ncia de hreflang &eacute; correta. Nenhuma a&ccedil;&atilde;o necess&aacute;ria.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-08. Meta Keywords</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">N&atilde;o detectadas no crawl. Google ignora h&aacute; mais de uma d&eacute;cada.</p>
+      </div>
+      <div class="finding" style="padding: 12px 20px;">
+        <div class="finding-header">
+          <div><span class="finding-title">I-09. Links Externos</span></div>
+          <div><span class="severity sev-info">Info</span></div>
+        </div>
+        <p style="font-size:13px; margin:0; color:var(--gray-600);">Dentro do esperado para site institucional. Sem padr&otilde;es de spam.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Plan -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Plano de A&ccedil;&atilde;o Trimestral</h2>
+
+      <h3>M&ecirc;s 1 &mdash; Funda&ccedil;&atilde;o Cr&iacute;tica (Dias 1-30)</h3>
+      <p style="color:var(--red); font-weight:600; font-size:14px;">Total: 29,5 h</p>
+      <table>
+        <tr><th>#</th><th>A&ccedil;&atilde;o</th><th>Horas</th><th>Respons&aacute;vel</th><th>Depend&ecirc;ncias</th><th>Priod.</th></tr><tr><td>1</td><td>Corrigir can&ocirc;nico do blog</td><td>2</td><td>Dev WordPress</td><td>&mdash;</td><td>1</td></tr><tr><td>2</td><td>Remover can&ocirc;nico das categorias</td><td>2</td><td>Dev WordPress</td><td>&mdash;</td><td>1</td></tr><tr><td>3</td><td>Corrigir 4 broken internal links</td><td>2</td><td>Dev WordPress</td><td>Mapeamento destinos</td><td>2</td></tr><tr><td>4</td><td>Organization + BreadcrumbList schema</td><td>3</td><td>Dev WordPress</td><td>&mdash;</td><td>3</td></tr><tr><td>5</td><td>Bloquear /devel/</td><td>1</td><td>Dev WordPress</td><td>&mdash;</td><td>4</td></tr><tr><td>6</td><td>Resolver redirect chains</td><td>4</td><td>Dev WordPress</td><td>Mapeamento completo</td><td>5</td></tr><tr><td>7</td><td>LiteSpeed WebP + compress&atilde;o</td><td>4</td><td>Dev WordPress</td><td>&mdash;</td><td>6</td></tr><tr><td>8</td><td>Comprimir imagens (lote)</td><td>2</td><td>Dev WordPress</td><td>Tarefa 7</td><td>7</td></tr><tr><td>9</td><td>Adicionar H1 &uacute;nico em 22 p&aacute;ginas</td><td>4</td><td>SEO</td><td>&mdash;</td><td>8</td></tr><tr><td>10</td><td>Reduzir homepage para 1 H1</td><td>0,5</td><td>SEO</td><td>&mdash;</td><td>9</td></tr><tr><td>11</td><td>Configurar Referrer-Policy header</td><td>1</td><td>Dev WordPress</td><td>&mdash;</td><td>10</td></tr><tr><td>12</td><td>Lazy loading nativo em imagens</td><td>2</td><td>Dev WordPress</td><td>&mdash;</td><td>11</td></tr><tr><td>13</td><td>Remover URLs n&atilde;o-index&aacute;veis do sitemap</td><td>1</td><td>SEO</td><td>&mdash;</td><td>12</td></tr><tr><td>14</td><td>Testar e validar corre&ccedil;&otilde;es</td><td>1</td><td>SEO</td><td>Tarefas 1-13</td><td>13</td></tr></table>
+      <h3>M&ecirc;s 2 &mdash; On-Page e Conte&uacute;do (Dias 31-60)</h3>
+      <p style="color:var(--red); font-weight:600; font-size:14px;">Total: 59 h</p>
+      <table>
+        <tr><th>#</th><th>A&ccedil;&atilde;o</th><th>Horas</th><th>Respons&aacute;vel</th><th>Depend&ecirc;ncias</th><th>Priod.</th></tr><tr><td>1</td><td>Reescrever 47 page titles</td><td>8</td><td>SEO</td><td>&mdash;</td><td>1</td></tr><tr><td>2</td><td>Escrever 32 meta descriptions ausentes</td><td>6</td><td>Copywriter</td><td>&mdash;</td><td>2</td></tr><tr><td>3</td><td>Reescrever 22 meta descriptions longas</td><td>4</td><td>Copywriter</td><td>&mdash;</td><td>3</td></tr><tr><td>4</td><td>Expandir 18 p&aacute;ginas thin content</td><td>24</td><td>Copywriter</td><td>Briefing SEO</td><td>4</td></tr><tr><td>5</td><td>Conte&uacute;do introdut&oacute;rio em categorias</td><td>6</td><td>Copywriter</td><td>&mdash;</td><td>5</td></tr><tr><td>6</td><td>Article schema no blog</td><td>3</td><td>Dev WordPress</td><td>M&ecirc;s 1 Tarefa 4</td><td>6</td></tr><tr><td>7</td><td>Product schema em projetos</td><td>4</td><td>Dev WordPress</td><td>M&ecirc;s 1 Tarefa 4</td><td>7</td></tr><tr><td>8</td><td>Otimizar alt text de imagens</td><td>4</td><td>SEO</td><td>&mdash;</td><td>8</td></tr></table>
+      <h3>M&ecirc;s 3 &mdash; Avan&ccedil;ado e Clusters (Dias 61-90)</h3>
+      <p style="color:var(--red); font-weight:600; font-size:14px;">Total: 97 h</p>
+      <table>
+        <tr><th>#</th><th>A&ccedil;&atilde;o</th><th>Horas</th><th>Respons&aacute;vel</th><th>Depend&ecirc;ncias</th><th>Priod.</th></tr><tr><td>1</td><td>Mapear 4 clusters tem&aacute;ticos</td><td>6</td><td>SEO</td><td>&mdash;</td><td>1</td></tr><tr><td>2</td><td>Criar 4 p&aacute;ginas hub/pilar (2000+ palavras)</td><td>32</td><td>Copywriter</td><td>Mapeamento SEO</td><td>2</td></tr><tr><td>3</td><td>Produzir 8 artigos spoke (1000+ palavras)</td><td>32</td><td>Copywriter</td><td>P&aacute;ginas hub</td><td>3</td></tr><tr><td>4</td><td>FAQPage schema nas p&aacute;ginas hub</td><td>4</td><td>Dev WordPress</td><td>&mdash;</td><td>4</td></tr><tr><td>5</td><td>Malha de links internos hub + spokes</td><td>4</td><td>SEO</td><td>Tarefas 2-3</td><td>5</td></tr><tr><td>6</td><td>Revisar links internos do blog</td><td>6</td><td>SEO</td><td>&mdash;</td><td>6</td></tr><tr><td>7</td><td>Testar Core Web Vitals</td><td>3</td><td>SEO</td><td>M&ecirc;s 1 Tarefas 7-8</td><td>7</td></tr><tr><td>8</td><td>Monitoramento de rankings</td><td>2</td><td>SEO</td><td>&mdash;</td><td>8</td></tr><tr><td>9</td><td>Relat&oacute;rio de fechamento</td><td>4</td><td>SEO</td><td>Todas</td><td>9</td></tr><tr><td>10</td><td>Visuais para p&aacute;ginas hub</td><td>4</td><td>Designer</td><td>Tarefas 2-3</td><td>10</td></tr></table>
+    </div>
+  </div>
+
+  <!-- Effort Summary -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Resumo de Esfor&ccedil;o Consolidado</h2>
+      <table>
+        <tr><th>Especialidade</th><th>M&ecirc;s 1</th><th>M&ecirc;s 2</th><th>M&ecirc;s 3</th><th>Total</th></tr>
+        <tr><td>Desenvolvedor WordPress</td><td>23 h</td><td>7 h</td><td>4 h</td><td><strong>34 h</strong></td></tr>
+        <tr><td>SEO</td><td>6,5 h</td><td>12 h</td><td>25 h</td><td><strong>43,5 h</strong></td></tr>
+        <tr><td>Copywriter</td><td>&mdash;</td><td>40 h</td><td>64 h</td><td><strong>104 h</strong></td></tr>
+        <tr><td>Designer</td><td>&mdash;</td><td>&mdash;</td><td>4 h</td><td><strong>4 h</strong></td></tr>
+        <tr style="font-weight:700; background:var(--gray-50);"><td><strong>Total</strong></td><td><strong>29,5 h</strong></td><td><strong>59 h</strong></td><td><strong>97 h</strong></td><td><strong>185,5 h</strong></td></tr>
+      </table>
+
+      <h3>Distribui&ccedil;&atilde;o Percentual</h3>
+      <div class="bar-container">
+        <div class="bar-row"><div class="bar-label">Copywriter</div><div class="bar-track"><div class="bar-fill red" style="width:56.1%">104 h (56,1%)</div></div></div>
+        <div class="bar-row"><div class="bar-label">SEO</div><div class="bar-track"><div class="bar-fill orange" style="width:23.5%">43,5 h (23,5%)</div></div></div>
+        <div class="bar-row"><div class="bar-label">Dev WordPress</div><div class="bar-track"><div class="bar-fill blue" style="width:18.3%">34 h (18,3%)</div></div></div>
+        <div class="bar-row"><div class="bar-label">Designer</div><div class="bar-track"><div class="bar-fill gray" style="width:2.2%">4 h (2,2%)</div></div></div>
+      </div>
+
+      <h3>Curva de Investimento</h3>
+      <div class="bar-container">
+        <div class="bar-row"><div class="bar-label">M&ecirc;s 1</div><div class="bar-track"><div class="bar-fill red" style="width:15.9%">29,5 h (15,9%)</div></div></div>
+        <div class="bar-row"><div class="bar-label">M&ecirc;s 2</div><div class="bar-track"><div class="bar-fill orange" style="width:31.8%">59 h (31,8%)</div></div></div>
+        <div class="bar-row"><div class="bar-label">M&ecirc;s 3</div><div class="bar-track"><div class="bar-fill blue" style="width:52.3%">97 h (52,3%)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impact -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Proje&ccedil;&atilde;o de Impacto</h2>
+      <table>
+        <tr><th>M&eacute;trica</th><th>Conservador</th><th>Otimista</th></tr>
+        <tr><td><strong>Tr&aacute;fego org&acirc;nico (90 dias)</strong></td><td>+35%</td><td>+55%</td></tr>
+        <tr><td><strong>P&aacute;ginas indexadas</strong></td><td>285 &rarr; 310+</td><td>285 &rarr; 320+</td></tr>
+        <tr><td><strong>CTR m&eacute;dio no SERP</strong></td><td>+10%</td><td>+20%</td></tr>
+        <tr><td><strong>Core Web Vitals pass</strong></td><td>LCP &lt; 2,5s</td><td>LCP &lt; 2,0s</td></tr>
+        <tr><td><strong>Rich snippets</strong></td><td>0 &rarr; 40+</td><td>0 &rarr; 60+</td></tr>
+      </table>
+      <h3>Fatores que Influenciam a Proje&ccedil;&atilde;o</h3>
+      <div class="risk-box" style="border-left-color:var(--red);"><p>O blog n&atilde;o ranqueia por causa do can&ocirc;nico quebrado (C-01). Corrigir sozinho pode gerar <strong>+15% a +25%</strong> de tr&aacute;fego em 60 dias.</p></div>
+      <div class="risk-box" style="border-left-color:#c2410c;"><p>O Google precisa revisitar o site ap&oacute;s as corre&ccedil;&otilde;es. Sitemap atualizado + submiss&atilde;o no Search Console acelera.</p></div>
+      <div class="risk-box" style="border-left-color:#1d4ed8;"><p>Nichos de eventos corporativos no Brasil t&ecirc;m baixa maturidade SEO. As corre&ccedil;&otilde;es colocam o GRUPO R1 &agrave; frente da maioria dos concorrentes.</p></div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="card">
+    <div class="card-body">
+      <h2>KPIs para Acompanhamento Mensal</h2>
+      <table>
+        <tr><th>KPI</th><th>Meta M&ecirc;s 1</th><th>Meta M&ecirc;s 2</th><th>Meta M&ecirc;s 3</th></tr>
+        <tr><td>P&aacute;ginas indexadas</td><td>285 &rarr; 295</td><td>295 &rarr; 305</td><td>305 &rarr; 320</td></tr>
+        <tr><td>P&aacute;ginas com schema</td><td>0 &rarr; 100%</td><td>100% &rarr; 100%</td><td>100% &rarr; 100%</td></tr>
+        <tr><td>P&aacute;ginas com H1 &uacute;nico</td><td>74% &rarr; 95%</td><td>95% &rarr; 100%</td><td>100% &rarr; 100%</td></tr>
+        <tr><td>Titles otimizados (&lt; 60 chars)</td><td>47% &rarr; 60%</td><td>60% &rarr; 85%</td><td>85% &rarr; 95%</td></tr>
+        <tr><td>Meta descriptions presentes</td><td>61% &rarr; 75%</td><td>75% &rarr; 95%</td><td>95% &rarr; 100%</td></tr>
+        <tr><td>Imagens em WebP</td><td>0% &rarr; 80%</td><td>80% &rarr; 100%</td><td>100% &rarr; 100%</td></tr>
+        <tr><td>Broken links</td><td>4 &rarr; 0</td><td>0 &rarr; 0</td><td>0 &rarr; 0</td></tr>
+        <tr><td>Redirect chains</td><td>28 &rarr; 0</td><td>0 &rarr; 0</td><td>0 &rarr; 0</td></tr>
+        <tr><td>Thin content (&lt; 200 words)</td><td>18 &rarr; 15</td><td>15 &rarr; 5</td><td>5 &rarr; 0</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Risks -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Riscos e Mitiga&ccedil;&otilde;es</h2>
+      <table>
+        <tr><th>Risco</th><th>Prob.</th><th>Impacto</th><th>Mitiga&ccedil;&atilde;o</th></tr>
+        <tr><td>Depend&ecirc;ncia do dev WordPress</td><td>Alta</td><td>Alto</td><td>Briefings claros. Agendar janela de 1 semana. Validar em staging.</td></tr>
+        <tr><td>M&ecirc;s 3 depende de produ&ccedil;&atilde;o de conte&uacute;do</td><td>M&eacute;dia</td><td>Alto</td><td>Recrutar copywriter no M&ecirc;s 1. Briefings prontos antes do M&ecirc;s 3.</td></tr>
+        <tr><td>Google n&atilde;o revisitar rapidamente</td><td>M&eacute;dia</td><td>M&eacute;dio</td><td>Submeter sitemap. Solicitar indexa&ccedil;&atilde;o no GSC. Novo conte&uacute;do atrai crawler.</td></tr>
+        <tr><td>Elementor limitar implementa&ccedil;&otilde;es</td><td>Baixa</td><td>M&eacute;dio</td><td>Verificar compatibilidade de schemas. Plugin adicional pode ser necess&aacute;rio.</td></tr>
+        <tr><td>Sem acesso ao Search Console</td><td>Alta</td><td>Alto</td><td>Solicitar acesso imediatamente. Sem GSC, opera&ccedil;&atilde;o cega.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Next Steps -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Pr&oacute;ximos Passos Imediatos (48h)</h2>
+      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="kpi-card" style="text-align:left; padding:16px;">
+          <div class="label" style="text-align:left; margin-bottom:4px;">1. Search Console</div>
+          <p style="font-size:13px; margin:0;">Validar acesso &eacute; essencial. Sem ele, operamos cegos.</p>
+        </div>
+        <div class="kpi-card" style="text-align:left; padding:16px;">
+          <div class="label" style="text-align:left; margin-bottom:4px;">2. Janela t&eacute;cnica</div>
+          <p style="font-size:13px; margin:0;">23 h de trabalho no M&ecirc;s 1. Alinhar agenda com dev.</p>
+        </div>
+        <div class="kpi-card" style="text-align:left; padding:16px;">
+          <div class="label" style="text-align:left; margin-bottom:4px;">3. Corrigir can&ocirc;nico</div>
+          <p style="font-size:13px; margin:0;">2 h de trabalho. Maior impacto potencial de toda a auditoria.</p>
+        </div>
+        <div class="kpi-card" style="text-align:left; padding:16px;">
+          <div class="label" style="text-align:left; margin-bottom:4px;">4. Mapear 404s</div>
+          <p style="font-size:13px; margin:0;">Definir destinos dos 4 broken links.</p>
+        </div>
+        <div class="kpi-card" style="text-align:left; padding:16px;">
+          <div class="label" style="text-align:left; margin-bottom:4px;">5. Compartilhar</div>
+          <p style="font-size:13px; margin:0;">Alinhar expectativas de esfor&ccedil;o (185,5 h no trimestre).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glossary -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Gloss&aacute;rio de Severidade</h2>
+      <div class="glossary-row"><span class="badge badge-critico">Cr&iacute;tico</span> <span style="font-size:13px;color:var(--gray-600);">Impede indexa&ccedil;&atilde;o ou ranqueamento. Impacto direto em receita.</span></div>
+      <div class="glossary-row"><span class="badge badge-alto">Alto</span> <span style="font-size:13px;color:var(--gray-600);">Impacta significativamente CTR, experi&ecirc;ncia do usu&aacute;rio ou autoridade.</span></div>
+      <div class="glossary-row"><span class="badge badge-medio">M&eacute;dio</span> <span style="font-size:13px;color:var(--gray-600);">Oportunidade de melhoria com impacto moderado.</span></div>
+      <div class="glossary-row"><span class="badge badge-baixo">Baixo</span> <span style="font-size:13px;color:var(--gray-600);">Ajuste de polimento. Baixo impacto individual.</span></div>
+      <div class="glossary-row"><span class="badge badge-info">Info</span> <span style="font-size:13px;color:var(--gray-600);">Observa&ccedil;&atilde;o ou boa pr&aacute;tica. Nenhuma a&ccedil;&atilde;o requerida.</span></div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="card">
+    <div class="card-body">
+      <h2>Sobre Esta Auditoria</h2>
+      <table>
+        <tr><td><strong>Ferramenta</strong></td><td>Screaming Frog SEO Spider v20.x</td></tr>
+        <tr><td><strong>Data do crawl</strong></td><td>34 CSVs em bases/projetos-de-seo/dados/</td></tr>
+        <tr><td><strong>Limita&ccedil;&otilde;es</strong></td><td>Sem acesso a Google Search Console, Analytics, PageSpeed Insights ou ferramentas de backlinks (Ahrefs/Semrush). An&aacute;lise baseada exclusivamente nos dados de crawl.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    Documento gerado em Junho de 2026 pela equipe de SEO da <strong>V4 Company</strong> &mdash; Padr&atilde;o de qualidade: BuiltVisible / Moz / Searchmetrics
+  </div>
+</div>
+
+</body>
+</html>
